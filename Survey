@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان تجربتك مع ويندو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0D5C4A;
+    --deep-2:#0A4A3B;
+    --teal:#5ec9b0;
+    --cream:#FFF3ED;
+    --ink:#0D5C4A;
+    --line: rgba(13,92,74,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--deep);
+    font-family:'Tajawal','Nunito',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+/* subtle texture: soft radial glow, like light through a window */
+.glow{
+position:fixed;
+inset:0;
+background:
+radial-gradient(700px 500px at 85% -10%, rgba(94,201,176,0.15), transparent 60%),
+radial-gradient(600px 500px at -10% 110%, rgba(13,92,74,0.06), transparent 60%);
+pointer-events:none;
+z-index:0;
+}
+
+.wrap{
+position:relative;
+z-index:1;
+max-width:640px;
+margin:0 auto;
+padding:48px 24px 80px;
+}
+
+/* header */
+.brandmark{
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:36px;
+opacity:0;
+animation:riseIn .7s ease forwards;
+}
+.brandmark svg{width:150px;height:auto;}
+
+.eyebrow{
+text-align:center;
+font-size:13px;
+letter-spacing:.08em;
+color:var(–deep);
+font-weight:700;
+margin-bottom:10px;
+opacity:0;
+animation:riseIn .7s ease .1s forwards;
+}
+h1{
+text-align:center;
+font-size:clamp(26px,5.5vw,36px);
+font-weight:900;
+line-height:1.35;
+margin:0 0 14px;
+color:var(–deep);
+opacity:0;
+animation:riseIn .7s ease .18s forwards;
+}
+.sub{
+text-align:center;
+font-size:15.5px;
+line-height:1.9;
+color:rgba(13,92,74,0.72);
+max-width:480px;
+margin:0 auto 40px;
+opacity:0;
+animation:riseIn .7s ease .26s forwards;
+}
+.sub b{color:var(–deep);font-weight:700;}
+
+/* incentive strip */
+.incentive{
+display:flex;
+align-items:center;
+gap:14px;
+background:rgba(94,201,176,0.14);
+border:1px solid rgba(94,201,176,0.5);
+border-radius:16px;
+padding:16px 18px;
+margin-bottom:36px;
+opacity:0;
+animation:riseIn .7s ease .34s forwards;
+}
+.incentive .badge{
+flex-shrink:0;
+width:44px;height:44px;
+border-radius:12px;
+background:var(–deep);
+display:flex;align-items:center;justify-content:center;
+font-weight:900;
+color:var(–cream);
+font-size:15px;
+}
+.incentive p{margin:0;font-size:14px;line-height:1.7;color:var(–deep);}
+.incentive p strong{color:var(–deep-2);}
+
+/* form card */
+form{
+display:flex;
+flex-direction:column;
+gap:26px;
+}
+.field{
+opacity:0;
+animation:riseIn .6s ease forwards;
+}
+.field label{
+display:block;
+font-size:15px;
+font-weight:700;
+margin-bottom:10px;
+color:var(–deep);
+}
+.field label .req{color:#c0503f;margin-inline-start:4px;}
+.field .hint{
+font-size:12.5px;
+color:rgba(13,92,74,0.5);
+margin-top:6px;
+}
+
+input[type=text], input[type=tel], textarea{
+width:100%;
+background:#ffffff;
+border:1.5px solid var(–line);
+border-radius:12px;
+padding:14px 16px;
+color:var(–deep);
+font-family:inherit;
+font-size:15px;
+transition:border-color .2s, background .2s;
+}
+input::placeholder, textarea::placeholder{color:rgba(13,92,74,0.35);}
+input:focus, textarea:focus{
+outline:none;
+border-color:var(–teal);
+background:#ffffff;
+box-shadow:0 0 0 3px rgba(94,201,176,0.18);
+}
+textarea{resize:vertical;min-height:96px;line-height:1.7;}
+
+/* rating scale */
+.scale{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+.scale input{display:none;}
+.scale label{
+flex:1;
+min-width:44px;
+text-align:center;
+padding:12px 6px;
+border-radius:10px;
+border:1.5px solid var(–line);
+background:#ffffff;
+color:var(–deep);
+font-weight:800;
+font-size:15px;
+cursor:pointer;
+transition:all .15s;
+margin:0;
+}
+.scale input:checked + label{
+background:var(–deep);
+border-color:var(–deep);
+color:var(–cream);
+transform:translateY(-2px);
+}
+.scale-labels{
+display:flex;
+justify-content:space-between;
+font-size:11.5px;
+color:rgba(13,92,74,0.5);
+margin-top:8px;
+}
+
+/* choice pills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;}
+.pills input{display:none;}
+.pills label{
+padding:11px 18px;
+border-radius:999px;
+border:1.5px solid var(–line);
+background:#ffffff;
+color:var(–deep);
+font-size:14px;
+font-weight:600;
+cursor:pointer;
+transition:all .15s;
+margin:0;
+}
+.pills input:checked + label{
+background:var(–deep);
+border-color:var(–deep);
+color:var(–cream);
+font-weight:800;
+}
+
+button[type=submit]{
+margin-top:8px;
+background:var(–deep);
+color:var(–cream);
+border:none;
+border-radius:14px;
+padding:18px;
+font-size:17px;
+font-weight:900;
+font-family:inherit;
+cursor:pointer;
+transition:transform .15s, box-shadow .15s, opacity .15s;
+box-shadow:0 8px 24px rgba(13,92,74,0.2);
+opacity:0;
+animation:riseIn .6s ease forwards;
+}
+button[type=submit]:active{transform:scale(0.98);}
+button[type=submit]:disabled{opacity:.6;cursor:not-allowed;}
+button[type=submit].loading{color:transparent;position:relative;}
+button[type=submit].loading::after{
+content:””;
+position:absolute;top:50%;left:50%;
+width:20px;height:20px;
+margin:-10px 0 0 -10px;
+border:2.5px solid rgba(255,243,237,0.35);
+border-top-color:var(–cream);
+border-radius:50%;
+animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.error-msg{
+display:none;
+background:rgba(192,80,63,0.08);
+border:1px solid rgba(192,80,63,0.35);
+color:#a03f30;
+padding:12px 16px;
+border-radius:12px;
+font-size:13.5px;
+text-align:center;
+}
+
+footer{
+text-align:center;
+margin-top:56px;
+font-size:12.5px;
+color:rgba(13,92,74,0.45);
+opacity:0;
+animation:riseIn .7s ease .1s forwards;
+}
+
+@keyframes riseIn{
+from{opacity:0;transform:translateY(14px);}
+to{opacity:1;transform:translateY(0);}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none !important;opacity:1 !important;transform:none !important;}
+}
+
+/* ===== success screen ===== */
+.success{
+display:none;
+text-align:center;
+padding:40px 0;
+}
+.success.show{display:block;animation:riseIn .6s ease forwards;}
+.success .check{
+width:76px;height:76px;
+margin:0 auto 24px;
+border-radius:50%;
+background:var(–teal);
+display:flex;align-items:center;justify-content:center;
+}
+.success .check svg{width:34px;height:34px;}
+.success h2{
+font-size:24px;
+font-weight:900;
+margin:0 0 12px;
+color:var(–deep);
+}
+.success p.msg{
+font-size:15px;
+color:rgba(13,92,74,0.72);
+line-height:1.8;
+max-width:420px;
+margin:0 auto 32px;
+}
+.code-box{
+display:inline-flex;
+align-items:center;
+gap:14px;
+background:var(–deep);
+color:var(–cream);
+border-radius:16px;
+padding:20px 28px;
+border:2px dashed var(–teal);
+}
+.code-box .code-label{
+font-size:11px;
+font-weight:800;
+letter-spacing:.06em;
+display:block;
+margin-bottom:4px;
+opacity:.75;
+color:var(–cream);
+}
+.code-box .code-value{
+font-size:26px;
+font-weight:900;
+letter-spacing:.04em;
+font-family:‘Nunito’,sans-serif;
+color:var(–cream);
+}
+.copy-btn{
+background:var(–teal);
+color:var(–deep-2);
+border:none;
+border-radius:10px;
+padding:10px 14px;
+font-size:13px;
+font-weight:700;
+font-family:inherit;
+cursor:pointer;
+}
+.copy-btn.copied{background:var(–cream);color:var(–deep-2);}
+.success .note{
+margin-top:24px;
+font-size:13px;
+color:rgba(13,92,74,0.55);
+}
+</style>
+
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+  <div class="brandmark">
+    <svg viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Window">
+      <text x="200" y="90" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="72" fill="#0D5C4A" letter-spacing="1">win</text>
+      <text x="200" y="160" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="72" fill="#0D5C4A" letter-spacing="1">dow</text>
+    </svg>
+  </div>
+
+  <div class="eyebrow">استبيان تقييم الخدمة</div>
+  <h1>رأيك يستاهل مقابل 🎁</h1>
+  <p class="sub">عملت معنا قبل، وودّنا نسمع تجربتك بصراحة. دقيقتين بس تكفي، وبآخر الاستبيان بتحصل على <b>كود خصم فوري</b> على خدماتنا القادمة.</p>
+
+  <div class="incentive">
+    <div class="badge">10%</div>
+    <p>بعد إرسال الاستبيان، بيظهر لك <strong>كود خصم 10%</strong> على أي خدمة تسويقية من ويندو — يظهر مباشرة في الصفحة.</p>
+  </div>
+
+  <div class="error-msg" id="errorMsg">صار خطأ أثناء الإرسال، تأكد من الاتصال بالإنترنت وحاول مرة ثانية.</div>
+
+  <form id="surveyForm">
+
+```
+<div class="field" style="animation-delay:.1s">
+  <label>اسمك <span class="req">*</span></label>
+  <input type="text" name="name" required placeholder="مثال: محمد العتيبي">
+</div>
+
+<div class="field" style="animation-delay:.15s">
+  <label>رقم الجوال (واتساب) <span class="req">*</span></label>
+  <input type="tel" name="phone" required placeholder="05xxxxxxxx">
+</div>
+
+<div class="field" style="animation-delay:.2s">
+  <label>اسم مشروعك أو نشاطك التجاري</label>
+  <input type="text" name="business" placeholder="مثال: مقهى..، مطعم..">
+</div>
+
+<div class="field" style="animation-delay:.25s">
+  <label>وش الخدمة اللي حصلت عليها من ويندو؟</label>
+  <div class="pills">
+    <input type="radio" name="service" id="s1" value="إدارة حسابات">
+    <label for="s1">إدارة حسابات</label>
+    <input type="radio" name="service" id="s2" value="حملة مؤثرين">
+    <label for="s2">حملة مؤثرين</label>
+    <input type="radio" name="service" id="s3" value="هوية بصرية">
+    <label for="s3">هوية بصرية</label>
+    <input type="radio" name="service" id="s4" value="محتوى ويندو Ai">
+    <label for="s4">محتوى Window Ai</label>
+    <input type="radio" name="service" id="s5" value="حملة إعلانية">
+    <label for="s5">حملة إعلانية</label>
+    <input type="radio" name="service" id="s6" value="أخرى">
+    <label for="s6">أخرى</label>
+  </div>
+</div>
+
+<div class="field" style="animation-delay:.3s">
+  <label>كم تقيّم رضاك العام عن الخدمة؟ <span class="req">*</span></label>
+  <div class="scale" id="satisfactionScale">
+    <input type="radio" name="satisfaction" id="r1" value="1" required><label for="r1">1</label>
+    <input type="radio" name="satisfaction" id="r2" value="2"><label for="r2">2</label>
+    <input type="radio" name="satisfaction" id="r3" value="3"><label for="r3">3</label>
+    <input type="radio" name="satisfaction" id="r4" value="4"><label for="r4">4</label>
+    <input type="radio" name="satisfaction" id="r5" value="5"><label for="r5">5</label>
+  </div>
+  <div class="scale-labels"><span>غير راضٍ إطلاقًا</span><span>راضٍ جدًا</span></div>
+</div>
+
+<div class="field" style="animation-delay:.35s">
+  <label>هل بتنصح فريقك أو معارفك بويندو؟ <span class="req">*</span></label>
+  <div class="pills">
+    <input type="radio" name="recommend" id="rec1" value="أكيد بنصح" required>
+    <label for="rec1">أكيد بنصح</label>
+    <input type="radio" name="recommend" id="rec2" value="ممكن أنصح">
+    <label for="rec2">ممكن أنصح</label>
+    <input type="radio" name="recommend" id="rec3" value="ما أنصح">
+    <label for="rec3">ما أنصح</label>
+  </div>
+</div>
+
+<div class="field" style="animation-delay:.4s">
+  <label>وش أكثر شي عجبك بالتعامل معنا؟</label>
+  <textarea name="highlight" placeholder="مثال: سرعة التنفيذ، التواصل، جودة المحتوى..."></textarea>
+</div>
+
+<div class="field" style="animation-delay:.45s">
+  <label>وش نقدر نطوره أو نحسّنه؟</label>
+  <textarea name="improve" placeholder="صراحتك تساعدنا نتحسن أكثر"></textarea>
+</div>
+
+<button type="submit" id="submitBtn" style="animation-delay:.5s">إرسال والحصول على كود الخصم</button>
+```
+
+  </form>
+
+  <div class="success" id="successScreen">
+    <div class="check">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#0A4A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>شكرًا لك، وصلنا رأيك 🎉</h2>
+    <p class="msg">نقدّر وقتك وصراحتك. هذا كود خصمك — استخدمه بأي وقت تحتاج خدمة تسويقية جديدة من ويندو.</p>
+    <div class="code-box">
+      <div>
+        <span class="code-label">كود الخصم 10%</span>
+        <span class="code-value" id="codeValue">WINDOW10</span>
+      </div>
+      <button class="copy-btn" id="copyBtn" type="button">نسخ</button>
+    </div>
+    <p class="note">راسلنا على واتساب وقت ما تحتاج الخدمة وارفق الكود</p>
+  </div>
+
+  <footer>مؤسسة ويندو لخدمات التسويق &nbsp;·&nbsp; window.sa</footer>
+</div>
+
+<script>
+  // ====== CONFIG ======
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxw5zb_VDm2O2S6OFoJTE9VylrJu_Kuts0IRA4idzatgPa3MA9XCBfFO1zfAUjt6X1iUQ/exec";
+  const DISCOUNT_CODE = "WINDOW10";
+  // =====================
+
+  const form = document.getElementById('surveyForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const successScreen = document.getElementById('successScreen');
+  const codeValue = document.getElementById('codeValue');
+  const copyBtn = document.getElementById('copyBtn');
+
+  codeValue.textContent = DISCOUNT_CODE;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    const data = new FormData(form);
+    const payload = {
+      name: data.get('name') || '',
+      phone: data.get('phone') || '',
+      business: data.get('business') || '',
+      service: data.get('service') || '',
+      satisfaction: data.get('satisfaction') || '',
+      recommend: data.get('recommend') || '',
+      highlight: data.get('highlight') || '',
+      improve: data.get('improve') || '',
+      discountCode: DISCOUNT_CODE,
+      timestamp: new Date().toISOString()
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(){
+      showSuccess();
+    })
+    .catch(function(){
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+      errorMsg.style.display = 'block';
+      errorMsg.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  });
+
+  function showSuccess(){
+    form.style.display = 'none';
+    document.querySelector('.incentive').style.display = 'none';
+    successScreen.classList.add('show');
+    successScreen.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  copyBtn.addEventListener('click', function(){
+    navigator.clipboard.writeText(DISCOUNT_CODE).then(function(){
+      copyBtn.textContent = 'تم النسخ ✓';
+      copyBtn.classList.add('copied');
+      setTimeout(function(){
+        copyBtn.textContent = 'نسخ';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
